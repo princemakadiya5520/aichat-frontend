@@ -265,10 +265,16 @@
             source_reason: reason || "safe_mode",
           })
             .then(function () {
-              card.innerHTML =
-                '<div class="sb-lead-ttl" style="color:#166534;">Thanks! Request received.</div><div class="sb-lead-sub">Our support team will reach out to ' +
-                esc(email) +
-                ".</div>";
+              card.textContent = "";
+              var ttl = document.createElement("div");
+              ttl.className = "sb-lead-ttl";
+              ttl.style.color = "#166534";
+              ttl.textContent = "Thanks! Request received.";
+              var subEl = document.createElement("div");
+              subEl.className = "sb-lead-sub";
+              subEl.textContent = "Our support team will reach out to " + email + ".";
+              card.appendChild(ttl);
+              card.appendChild(subEl);
             })
             .catch(function () {
               subBtn.disabled = false;

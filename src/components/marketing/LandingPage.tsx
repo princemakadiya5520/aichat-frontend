@@ -11,6 +11,7 @@ import {
 } from "lucide-react";
 import { BRAND_CONFIG, PRICING_PLANS } from "../../config/brand";
 import { DemoWidgetPreview } from "./DemoWidgetPreview";
+import { DemoVideoWalkthrough } from "./DemoVideoWalkthrough";
 
 interface LandingPageProps {
   onNavigate: (path: string) => void;
@@ -136,6 +137,33 @@ export function LandingPage({ onNavigate }: LandingPageProps) {
             style={{ y: previewY, scale: previewScale }}
           >
             <DemoWidgetPreview />
+          </motion.div>
+        </div>
+      </section>
+
+      {/* Interactive Product Walkthrough ("Demo Video") */}
+      <section className="mkt-section mkt-section-alt">
+        <div className="mkt-container">
+          <motion.div
+            className="mkt-section-hdr mkt-section-hdr-center"
+            initial={{ opacity: 0, y: 28 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: "some" }}
+            transition={{ duration: 0.6, ease: LUXURY_EASE }}
+          >
+            <div className="mkt-eyebrow">Interactive Demo Video</div>
+            <h2 className="mkt-h2">See how {BRAND_CONFIG.name} works after you pick a plan</h2>
+            <p className="mkt-sub">
+              Watch the 5-step walkthrough: choose your plan, train on your site, chat with citations, capture leads 24/7, and embed in one line.
+            </p>
+          </motion.div>
+          <motion.div
+            initial={{ opacity: 0, y: 28 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: "some" }}
+            transition={{ duration: 0.65, ease: LUXURY_EASE }}
+          >
+            <DemoVideoWalkthrough onNavigate={onNavigate} />
           </motion.div>
         </div>
       </section>

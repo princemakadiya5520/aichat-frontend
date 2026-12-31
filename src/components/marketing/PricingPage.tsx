@@ -1,6 +1,7 @@
 import { motion } from "framer-motion";
 import { Check } from "lucide-react";
 import { BRAND_CONFIG, PRICING_PLANS } from "../../config/brand";
+import { DemoVideoWalkthrough } from "./DemoVideoWalkthrough";
 
 interface PricingPageProps {
   onNavigate: (path: string) => void;
@@ -102,6 +103,25 @@ export function PricingPage({ onNavigate }: PricingPageProps) {
               {BRAND_CONFIG.refundWindowDays}-day refund policy
             </button>
           </p>
+        </div>
+      </section>
+
+      <section className="mkt-section mkt-section-white">
+        <div className="mkt-container">
+          <motion.div
+            className="mkt-section-hdr mkt-section-hdr-center"
+            initial={{ opacity: 0, y: 24 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: "some" }}
+            transition={{ duration: 0.55, ease: LUXURY_EASE }}
+          >
+            <div className="mkt-eyebrow">Plan Walkthrough</div>
+            <h2 className="mkt-h2">What happens after you buy a plan</h2>
+            <p className="mkt-sub">
+              Preview the setup flow, live AI replies, automatic lead capture, and embed snippet before starting your {BRAND_CONFIG.trialDays}-day trial.
+            </p>
+          </motion.div>
+          <DemoVideoWalkthrough onNavigate={onNavigate} compact />
         </div>
       </section>
 
