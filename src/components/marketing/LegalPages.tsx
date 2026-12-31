@@ -16,7 +16,7 @@ export function PrivacyPolicyPage() {
 
         <h2>1. Information We Process</h2>
         <ul>
-          <li><strong>Account &amp; Billing Metadata:</strong> Workspace name, contact email, plan code, and subscription status (card details are processed solely by our Merchant of Record, Lemon Squeezy).</li>
+          <li><strong>Account &amp; Billing Metadata:</strong> Workspace name, contact email, plan code, and subscription status (card details are processed solely by our Merchant of Record, Dodo Payments).</li>
           <li><strong>Knowledge Base Content:</strong> Website URLs you choose to crawl, uploaded PDF/TXT/FAQ documents, and manual Approved Q&amp;A Overrides.</li>
           <li><strong>Chat Messages &amp; Leads:</strong> Visitor conversations submitted through your embedded widget, optional lead-capture details (name, email, message), and operational trace IDs.</li>
         </ul>
@@ -103,7 +103,7 @@ export function TermsOfServicePage() {
 
         <h2>5. Billing &amp; Cancellation</h2>
         <p>
-          Subscriptions are billed via Lemon Squeezy according to the selected billing interval ($49/month, $129/3 months, or $449/year) and renew automatically unless canceled prior to the renewal date. See our Refund Policy for refund eligibility.
+          Subscriptions are billed via Dodo Payments according to the selected billing interval ($49/month, $129/3 months, or $449/year) and renew automatically unless canceled prior to the renewal date. See our Refund Policy for refund eligibility.
         </p>
 
         <h2>6. Contact</h2>
@@ -140,7 +140,7 @@ export function RefundPolicyPage() {
 
         <h2>2. Easy Subscription Cancellation</h2>
         <p>
-          You can cancel your subscription anytime before your next billing date with zero cancellation fees — either through your Lemon Squeezy receipt/customer portal link or by emailing{" "}
+          You can cancel your subscription anytime before your next billing date with zero cancellation fees — either through your Dodo Payments receipt/customer portal link or by emailing{" "}
           <a href={`mailto:${BRAND_CONFIG.supportEmail}`} style={{ color: "#4f46e5", fontWeight: 600 }}>
             {BRAND_CONFIG.supportEmail}
           </a>. After cancellation, your plan remains active until the end of the paid period, and no further charges will occur.
@@ -155,7 +155,7 @@ export function RefundPolicyPage() {
             </a>{" "}
             with the subject line <code>Refund Request</code>.
           </li>
-          <li>Include the email address used at checkout and your Lemon Squeezy order number.</li>
+          <li>Include the email address used at checkout and your Dodo Payments order number.</li>
           <li>We respond within 2 business days. Approved refunds are returned to your original payment method in 5–10 business days.</li>
         </ol>
       </article>

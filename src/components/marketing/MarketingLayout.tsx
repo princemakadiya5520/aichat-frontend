@@ -114,7 +114,7 @@ export function MarketingLayout({ currentPath, onNavigate, children }: Marketing
             <div>
               <h4>Contact</h4>
               <a className="mkt-footer-link" href={`mailto:${BRAND_CONFIG.supportEmail}`}>{BRAND_CONFIG.supportEmail}</a>
-              <span className="mkt-footer-link" style={{ cursor: "default" }}>Billing via Lemon Squeezy</span>
+              <span className="mkt-footer-link" style={{ cursor: "default" }}>Billing via Dodo Payments</span>
               <span className="mkt-footer-link" style={{ cursor: "default" }}>{BRAND_CONFIG.retentionDays}-day data retention</span>
             </div>
           </div>

@@ -20,7 +20,7 @@ const FAQS = [
   },
   {
     q: "Who processes payments?",
-    a: "Payments, invoices, and applicable sales taxes/VAT are securely handled by Lemon Squeezy as our Merchant of Record.",
+    a: "Payments, invoices, and applicable sales taxes/VAT are securely handled by Dodo Payments as our Merchant of Record.",
   },
 ];
 
