@@ -1,0 +1,31 @@
+# aichat
+
+> 24/7 multi-tenant AI website support chatbot trained on your website, PDFs, TXT, and FAQ files, with cited answers, automatic lead capture fallback, and 90-day chat retention with opt-in auto-export.
+
+## Overview
+- **Brand:** aichat
+- **Website:** https://aichat-frontend-navy.vercel.app/
+- **Support Email:** princemakadiya185@gmail.com
+- **Billing Provider:** Dodo Payments (Merchant of Record)
+- **Trial:** 14-day trial on all plans
+- **Refund Policy:** Full refund within 7 days if less than 10% of the monthly AI token quota has been consumed (or if a technical issue prevented setup). Cancel anytime with zero fee.
+
+## Pricing Plans
+- **Starter Monthly:** $49/month — 250,000 tokens/month. Includes 90-day chat retention + opt-in auto-export and Automatic Lead Capture fallback.
+- **Quarterly Plan (Most Popular):** $129 / 3 months ($43/month) — 350,000 tokens/month. Includes 90-day chat retention + opt-in auto-export, Automatic Lead Capture fallback, scheduled re-crawls, and multi-provider AI fallback.
+- **Yearly Plan (Best Value):** $449 / year ($37.42/month) — 750,000 tokens/month. Includes 90-day chat retention + opt-in auto-export, Automatic Lead Capture fallback, custom branding, and webhook/S3/Google Drive retention exports.
+
+## Key Features
+- Automated website crawling (up to 50 pages) plus PDF, TXT, MD, and FAQ (JSON/CSV) uploads with SHA-256 chunk deduplication.
+- Grounded RAG answers with clickable source citations and Approved Q&A Overrides.
+- Automatic Lead Capture fallback when a question is unanswered, monthly quota reaches 100%, or an upstream LLM provider is unavailable.
+- Multi-tenant isolation with PostgreSQL Row-Level Security (RLS), HMAC-hashed API keys, domain allowlists, and prompt-injection guards.
+- Lightweight Shadow DOM embeddable widget (~13 KB raw / ~5 KB gzip) with customizable brand colors and zero host CSS leakage.
+- 90-day chat retention lifecycle with Day 83 warning, Day 89 export delivery verification, and Day 90 conditional deletion.
+
+## Public Pages
+- [Home](https://aichat-frontend-navy.vercel.app/): Product overview, interactive live chatbot preview, and 5-scene walkthrough demo.
+- [Pricing](https://aichat-frontend-navy.vercel.app/pricing): Plans, exact token quotas, walkthrough, and FAQs.
+- [Privacy Policy](https://aichat-frontend-navy.vercel.app/privacy): Multi-tenant isolation, 90-day retention, and opt-in auto-export/deletion policy.
+- [Terms of Service](https://aichat-frontend-navy.vercel.app/terms): Usage limits, acceptable use, availability, and Dodo Payments billing terms.
+- [Refund Policy](https://aichat-frontend-navy.vercel.app/refund): 7-day refund window (< 10% quota) and easy cancellation instructions.

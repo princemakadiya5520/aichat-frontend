@@ -4,6 +4,9 @@ Allow: /pricing
 Allow: /privacy
 Allow: /terms
 Allow: /refund
+Allow: /llms.txt
+Allow: /llm.txt
+Allow: /og-image.png
 Disallow: /app
 Disallow: /admin
 
