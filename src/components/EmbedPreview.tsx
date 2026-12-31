@@ -7,16 +7,16 @@ interface EmbedPreviewProps {
 }
 
 const COLOR_PRESETS = [
+  { name: "Obsidian Slate", hex: "#0f172a" },
+  { name: "Muted Indigo", hex: "#4f46e5" },
   { name: "Emerald Teal", hex: "#0f766e" },
   { name: "Ocean Blue", hex: "#0369a1" },
-  { name: "Obsidian Slate", hex: "#0f172a" },
-  { name: "Deep Indigo", hex: "#3730a3" },
-  { name: "Warm Terracotta", hex: "#c2410c" },
+  { name: "Warm Charcoal", hex: "#334155" },
 ];
 
 export function EmbedPreview({ apiBaseUrl, tenantApiKey }: EmbedPreviewProps) {
   const [brandName, setBrandName] = useState("aichat Support");
-  const [brandColor, setBrandColor] = useState("#0f766e");
+  const [brandColor, setBrandColor] = useState("#0f172a");
   const [logoUrl, setLogoUrl] = useState("");
   const [position, setPosition] = useState<"bottom-right" | "bottom-left">("bottom-right");
   const [copied, setCopied] = useState(false);
@@ -170,7 +170,7 @@ export function EmbedPreview({ apiBaseUrl, tenantApiKey }: EmbedPreviewProps) {
             <div
               className="mini-widget-hdr"
               style={{
-                background: `linear-gradient(135deg, ${brandColor}, #0b1220)`,
+                background: brandColor,
                 padding: "14px 16px",
                 display: "flex",
                 alignItems: "center",

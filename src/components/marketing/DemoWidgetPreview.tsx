@@ -10,11 +10,11 @@ interface DemoMessage {
 }
 
 const BOT_THEMES = [
+  { name: "Obsidian Slate", hex: "#0f172a" },
+  { name: "Muted Indigo", hex: "#4f46e5" },
   { name: "Emerald Teal", hex: "#0f766e" },
   { name: "Ocean Blue", hex: "#0369a1" },
-  { name: "Midnight Slate", hex: "#1e293b" },
-  { name: "Deep Indigo", hex: "#3730a3" },
-  { name: "Warm Terracotta", hex: "#c2410c" },
+  { name: "Warm Charcoal", hex: "#334155" },
 ];
 
 const CANNED_REPLIES: { match: string[]; reply: string; citation?: string; showLead?: boolean }[] = [
@@ -41,7 +41,7 @@ const CANNED_REPLIES: { match: string[]; reply: string; citation?: string; showL
 ];
 
 export function DemoWidgetPreview() {
-  const [themeHex, setThemeHex] = useState("#0f766e");
+  const [themeHex, setThemeHex] = useState("#0f172a");
   const [messages, setMessages] = useState<DemoMessage[]>([
     {
       role: "bot",
@@ -112,10 +112,7 @@ export function DemoWidgetPreview() {
       </div>
 
       <div className="demo-widget" aria-label="Interactive chatbot preview">
-        <div
-          className="demo-widget-hdr"
-          style={{ background: `linear-gradient(135deg, ${themeHex}, #070d19)` }}
-        >
+        <div className="demo-widget-hdr" style={{ background: themeHex }}>
           <div className="row" style={{ gap: 8 }}>
             <span style={{ fontWeight: 600, fontSize: 13.5 }}>{BRAND_CONFIG.name}</span>
             <span style={{ fontSize: 12, color: "#cbd5e1" }}>Live preview</span>
@@ -163,7 +160,7 @@ export function DemoWidgetPreview() {
                         onChange={(e) => setLeadEmail(e.target.value)}
                         style={{ padding: "6px 10px", fontSize: 12.5, height: 32 }}
                       />
-                      <button type="submit" className="btn btn-accent btn-sm" style={{ background: themeHex }}>
+                      <button type="submit" className="btn btn-primary btn-sm" style={{ background: themeHex }}>
                         Send
                       </button>
                     </form>

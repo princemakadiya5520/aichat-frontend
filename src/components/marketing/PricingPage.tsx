@@ -1,9 +1,12 @@
+import { motion } from "framer-motion";
 import { Check } from "lucide-react";
 import { BRAND_CONFIG, PRICING_PLANS } from "../../config/brand";
 
 interface PricingPageProps {
   onNavigate: (path: string) => void;
 }
+
+const LUXURY_EASE: [number, number, number, number] = [0.22, 1, 0.36, 1];
 
 const FAQS = [
   {
@@ -27,62 +30,75 @@ const FAQS = [
 export function PricingPage({ onNavigate }: PricingPageProps) {
   return (
     <>
-      <section className="mkt-section mkt-section-alt" style={{ paddingTop: 64, paddingBottom: 64 }}>
+      <section className="mkt-section mkt-section-alt" style={{ paddingTop: 72, paddingBottom: 72 }}>
         <div className="mkt-container">
-          <div className="mkt-section-hdr mkt-section-hdr-center">
-            <h1 className="mkt-h1" style={{ fontSize: "clamp(32px, 4vw, 48px)" }}>
+          <motion.div
+            className="mkt-section-hdr mkt-section-hdr-center"
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.55, ease: LUXURY_EASE }}
+          >
+            <div className="mkt-eyebrow">Transparent pricing</div>
+            <h1 className="mkt-h1" style={{ fontSize: "clamp(34px, 4.2vw, 50px)" }}>
               Pricing for {BRAND_CONFIG.name}
             </h1>
             <p className="mkt-sub">
               Start with a {BRAND_CONFIG.trialDays}-day trial. Every plan includes 90-day chat retention, opt-in auto-export, and Automatic Lead Capture fallback.
             </p>
-          </div>
+          </motion.div>
 
           <div className="pricing-grid">
-            {PRICING_PLANS.map((plan) => (
-              <div key={plan.id} className={`pricing-card ${plan.highlighted ? "featured" : ""}`}>
+            {PRICING_PLANS.map((plan, idx) => (
+              <motion.div
+                key={plan.id}
+                initial={{ opacity: 0, y: 26 }}
+                animate={{ opacity: 1, y: 0 }}
+                whileHover={{ y: plan.highlighted ? -7 : -4 }}
+                transition={{ duration: 0.55, delay: idx * 0.08, ease: LUXURY_EASE }}
+                className={`pricing-card ${plan.highlighted ? "featured" : ""}`}
+              >
                 <div>
                   <div className="row" style={{ justifyContent: "space-between", alignItems: "baseline" }}>
                     <h2 style={{ margin: 0, fontSize: 18, fontWeight: 600, color: "#0f172a" }}>{plan.name}</h2>
                     {plan.badge && <span className="badge badge-primary">{plan.badge}</span>}
                   </div>
-                  <div style={{ marginTop: 12, display: "flex", alignItems: "baseline", gap: 6 }}>
+                  <div style={{ marginTop: 14, display: "flex", alignItems: "baseline", gap: 6 }}>
                     <span className="pricing-price">{plan.price}</span>
-                    <span className="pricing-meta" style={{ color: "#64748b", fontSize: 14 }}>{plan.period}</span>
+                    <span style={{ color: "#64748b", fontSize: 14 }}>{plan.period}</span>
                   </div>
-                  <div className="pricing-meta" style={{ fontSize: 13, color: "#475569", marginTop: 8 }}>
+                  <div style={{ fontSize: 13, color: "#64748b", marginTop: 8 }}>
                     {plan.monthlyEquivalent}
                   </div>
                 </div>
-                <p className="pricing-meta" style={{ margin: 0, fontSize: 13.5, color: "#475569" }}>{plan.description}</p>
-                <div className="mono pricing-tokens" style={{ fontSize: 12, color: "#0f766e" }}>{plan.tokensLabel}</div>
+                <p style={{ margin: 0, fontSize: 13.5, color: "#475569", lineHeight: 1.6 }}>{plan.description}</p>
+                <div className="mono" style={{ fontSize: 12, color: "#4f46e5" }}>{plan.tokensLabel}</div>
                 <ul className="pricing-list">
                   {plan.features.map((feat) => (
                     <li key={feat}>
-                      <Check size={15} strokeWidth={1.75} color={plan.highlighted ? "#2dd4bf" : "#0f766e"} style={{ flexShrink: 0, marginTop: 3 }} />
+                      <Check size={15} strokeWidth={2} color="#4f46e5" style={{ flexShrink: 0, marginTop: 3 }} />
                       <span>{feat}</span>
                     </li>
                   ))}
                 </ul>
                 <button
                   type="button"
-                  className={`btn ${plan.highlighted ? "btn-accent" : "btn-secondary"}`}
-                  style={{ width: "100%", height: 40 }}
+                  className={`btn ${plan.highlighted ? "btn-primary" : "btn-secondary"}`}
+                  style={{ width: "100%", height: 42 }}
                   onClick={() => onNavigate("/app")}
                 >
                   Start {BRAND_CONFIG.trialDays}-day trial
                 </button>
-              </div>
+              </motion.div>
             ))}
           </div>
 
-          <p style={{ textAlign: "center", fontSize: 13, color: "#666666", marginTop: 24 }}>
+          <p style={{ textAlign: "center", fontSize: 13, color: "#64748b", marginTop: 28 }}>
             Questions? Email{" "}
-            <a href={`mailto:${BRAND_CONFIG.supportEmail}`} style={{ color: "#0f766e", fontWeight: 500 }}>
+            <a href={`mailto:${BRAND_CONFIG.supportEmail}`} style={{ color: "#4f46e5", fontWeight: 500 }}>
               {BRAND_CONFIG.supportEmail}
             </a>{" "}
             · Covered by our{" "}
-            <button type="button" className="mkt-link" style={{ fontSize: 13, color: "#0f766e", textDecoration: "underline" }} onClick={() => onNavigate("/refund")}>
+            <button type="button" className="mkt-link" style={{ fontSize: 13, color: "#4f46e5", textDecoration: "underline" }} onClick={() => onNavigate("/refund")}>
               {BRAND_CONFIG.refundWindowDays}-day refund policy
             </button>
           </p>
@@ -91,15 +107,29 @@ export function PricingPage({ onNavigate }: PricingPageProps) {
 
       <section className="mkt-section">
         <div className="mkt-container" style={{ maxWidth: 780 }}>
-          <div className="mkt-section-hdr" style={{ marginBottom: 32 }}>
+          <motion.div
+            className="mkt-section-hdr"
+            style={{ marginBottom: 32 }}
+            initial={{ opacity: 0, y: 24 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: "some" }}
+            transition={{ duration: 0.55, ease: LUXURY_EASE }}
+          >
             <h2 className="mkt-h2">Common questions</h2>
-          </div>
+          </motion.div>
           <div className="stack">
-            {FAQS.map((item) => (
-              <div key={item.q} className="mkt-faq-card">
-                <h3 style={{ margin: "0 0 8px", fontSize: 15, fontWeight: 600, color: "#0f172a" }}>{item.q}</h3>
-                <p style={{ margin: 0, color: "#475569", fontSize: 14, lineHeight: 1.6 }}>{item.a}</p>
-              </div>
+            {FAQS.map((item, idx) => (
+              <motion.div
+                key={item.q}
+                className="mkt-faq-card"
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: "some" }}
+                transition={{ duration: 0.45, delay: idx * 0.05, ease: LUXURY_EASE }}
+              >
+                <h3 style={{ margin: "0 0 8px", fontSize: 15.5, fontWeight: 600, color: "#0f172a" }}>{item.q}</h3>
+                <p style={{ margin: 0, color: "#475569", fontSize: 14, lineHeight: 1.65 }}>{item.a}</p>
+              </motion.div>
             ))}
           </div>
         </div>

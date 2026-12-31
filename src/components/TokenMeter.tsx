@@ -10,12 +10,12 @@ export function TokenMeter({ quota, onUpgrade }: TokenMeterProps) {
   const pct = Math.min(100, Math.max(0, quota.usage_percent));
   const isExhausted = quota.exhausted_100 || pct >= 100;
   const isWarning = !isExhausted && (quota.warned_90 || pct >= 90);
-  const fillColor = isExhausted ? "#dc2626" : isWarning ? "#b45309" : "#0f766e";
+  const fillColor = isExhausted ? "#dc2626" : isWarning ? "#b45309" : "#4f46e5";
   const fillGradient = isExhausted
     ? "linear-gradient(90deg, #dc2626, #f87171)"
     : isWarning
     ? "linear-gradient(90deg, #d97706, #fbbf24)"
-    : "linear-gradient(90deg, #0f766e, #14b8a6)";
+    : "linear-gradient(90deg, #0f172a, #4f46e5)";
 
   return (
     <div className="stack">
@@ -56,8 +56,8 @@ export function TokenMeter({ quota, onUpgrade }: TokenMeterProps) {
                   width: 28,
                   height: 28,
                   borderRadius: 8,
-                  background: isExhausted ? "#fef2f2" : isWarning ? "#fffbeb" : "#f0fdfa",
-                  border: `1px solid ${isExhausted ? "#fecaca" : isWarning ? "#fde68a" : "#99f6e4"}`,
+                  background: isExhausted ? "#fef2f2" : isWarning ? "#fffbeb" : "rgba(79,70,229,0.07)",
+                  border: `1px solid ${isExhausted ? "#fecaca" : isWarning ? "#fde68a" : "rgba(79,70,229,0.2)"}`,
                   display: "inline-flex",
                   alignItems: "center",
                   justifyContent: "center",

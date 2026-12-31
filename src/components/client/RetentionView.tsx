@@ -170,7 +170,7 @@ export function RetentionView({
             {settings.day_89_status === "verified" ? (
               <><CheckCircle2 size={15} color="#059669" /> Export checksum verified &amp; safe for Day 90 cleanup.</>
             ) : (
-              <><ShieldCheck size={15} strokeWidth={1.5} color="#0f766e" /> Fail-safe active: deletion is skipped if export fails.</>
+              <><ShieldCheck size={15} strokeWidth={1.5} color="#4f46e5" /> Fail-safe active: deletion is skipped if export fails.</>
             )}
           </div>
           <div className="row">

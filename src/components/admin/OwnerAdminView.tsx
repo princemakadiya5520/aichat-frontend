@@ -40,7 +40,7 @@ export function OwnerAdminView({
         <div className="card-header">
           <div>
             <h3 className="card-title" style={{ display: "flex", alignItems: "center", gap: 7 }}>
-              <Activity size={16} strokeWidth={1.5} color="#0f766e" />
+              <Activity size={16} strokeWidth={1.5} color="#4f46e5" />
               Sequential LLM Fallback Chain &amp; Circuit Breakers
             </h3>
             <p className="card-sub">Cache → Gemini (Primary) → Groq (Backup 1) → OpenAI/OpenRouter (Backup 2) → Safe Mode (Lead Capture + Telegram Alert)</p>
@@ -136,7 +136,7 @@ export function OwnerAdminView({
                             width: `${pct}%`,
                             height: "100%",
                             borderRadius: 999,
-                            background: pct >= 100 ? "#dc2626" : pct >= 90 ? "#d97706" : "#0f766e",
+                            background: pct >= 100 ? "#dc2626" : pct >= 90 ? "#d97706" : "#4f46e5",
                           }}
                         />
                       </div>

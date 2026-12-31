@@ -10,7 +10,7 @@ export const BRAND_CONFIG = {
   trialDays: 14,
   refundWindowDays: 7,
   retentionDays: 90,
-  primaryColor: "#0f766e",
+  primaryColor: "#0F172A",
 } as const;
 
 export interface PricingPlan {
