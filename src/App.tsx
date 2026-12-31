@@ -8,6 +8,7 @@ import { UnansweredView } from "./components/client/UnansweredView";
 import { LeadsView } from "./components/client/LeadsView";
 import { RetentionView } from "./components/client/RetentionView";
 import { OwnerAdminView } from "./components/admin/OwnerAdminView";
+import { AdminGate } from "./components/admin/AdminGate";
 import {
   INITIAL_AUDIT_LOGS,
   INITIAL_CRAWL_SOURCES,
@@ -46,22 +47,27 @@ const TAB_TITLES: Record<ClientTab, { title: string; sub: string }> = {
   retention: { title: "90-Day Retention Settings", sub: "Auto-export safety checks, Day 83/89/90 lifecycle, and grace-period protection." },
 };
 
-const envApiKey = (import.meta.env.VITE_TENANT_API_KEY as string | undefined) || "";
-const envAdminKey = (import.meta.env.VITE_ADMIN_API_KEY as string | undefined) || "";
+// NEVER read API/Admin keys from VITE_* env vars (those get bundled into public JS).
 const envBaseUrl = (import.meta.env.VITE_API_BASE_URL as string | undefined) || "";
 
-export function App() {
-  const [mode, setMode] = useState<ViewMode>("client");
+interface AppProps {
+  initialMode?: ViewMode;
+  onExitToSite?: () => void;
+}
+
+export function App({ initialMode = "client", onExitToSite }: AppProps) {
+  const [mode] = useState<ViewMode>(initialMode);
+  const [adminVerified, setAdminVerified] = useState(false);
   const [activeTab, setActiveTab] = useState<ClientTab>("overview");
   const [settingsOpen, setSettingsOpen] = useState(false);
   const [toast, setToast] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
 
   const [connection, setConnection] = useState<ConnectionConfig>({
-    mode: envApiKey ? "live" : "demo",
+    mode: "demo",
     apiBaseUrl: envBaseUrl,
-    tenantApiKey: envApiKey,
-    adminApiKey: envAdminKey,
+    tenantApiKey: "",
+    adminApiKey: "",
   });
 
   const [quota, setQuota] = useState<QuotaState>(INITIAL_QUOTA);
@@ -278,16 +284,45 @@ export function App() {
         }
       : TAB_TITLES[activeTab];
 
+  // Strictly lock Owner Admin behind live server-verified X-Admin-Key auth
+  if (mode === "admin" && !adminVerified) {
+    return (
+      <AdminGate
+        apiBaseUrl={connection.apiBaseUrl}
+        onUnlock={(verifiedKey, verifiedBaseUrl) => {
+          const nextCfg: ConnectionConfig = {
+            mode: "live",
+            apiBaseUrl: verifiedBaseUrl,
+            tenantApiKey: "",
+            adminApiKey: verifiedKey,
+          };
+          setConnection(nextCfg);
+          setAdminVerified(true);
+          syncLiveData(nextCfg, false);
+        }}
+        onBackToSite={() => {
+          if (onExitToSite) onExitToSite();
+          else window.location.assign("/");
+        }}
+      />
+    );
+  }
+
   return (
     <div className="app-shell">
       <Sidebar
         mode={mode}
-        onModeChange={setMode}
         activeTab={activeTab}
         onTabChange={setActiveTab}
         openUnansweredCount={unanswered.filter((u) => u.status === "open").length}
         connection={connection}
         onOpenSettings={() => setSettingsOpen(true)}
+        onLockAdmin={() => {
+          setAdminVerified(false);
+          setConnection((c) => ({ ...c, mode: "demo", adminApiKey: "" }));
+          setTenants(INITIAL_TENANTS);
+          setAuditLogs(INITIAL_AUDIT_LOGS);
+        }}
       />
 
       <main className="main">
@@ -656,11 +691,7 @@ export function App() {
             </div>
             <div className="field">
               <label>Tenant API Key (X-API-Key)</label>
-              <input className="input mono" type="password" placeholder="sk_live_..." value={connection.tenantApiKey} onChange={(e) => setConnection((c) => ({ ...c, tenantApiKey: e.target.value }))} />
-            </div>
-            <div className="field">
-              <label>Admin API Key (X-Admin-Key)</label>
-              <input className="input mono" type="password" placeholder="admin key for /admin/*" value={connection.adminApiKey} onChange={(e) => setConnection((c) => ({ ...c, adminApiKey: e.target.value }))} />
+              <input className="input mono" type="password" autoComplete="new-password" placeholder="sk_live_..." value={connection.tenantApiKey} onChange={(e) => setConnection((c) => ({ ...c, tenantApiKey: e.target.value }))} />
             </div>
             <div className="row" style={{ justifyContent: "flex-end" }}>
               <button

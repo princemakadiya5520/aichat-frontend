@@ -5,6 +5,7 @@ import {
   Globe,
   HelpCircle,
   LayoutDashboard,
+  LogOut,
   Settings,
   ShieldAlert,
   Users,
@@ -13,12 +14,12 @@ import type { ClientTab, ConnectionConfig, ViewMode } from "../types";
 
 interface SidebarProps {
   mode: ViewMode;
-  onModeChange: (mode: ViewMode) => void;
   activeTab: ClientTab;
   onTabChange: (tab: ClientTab) => void;
   openUnansweredCount: number;
   connection: ConnectionConfig;
   onOpenSettings: () => void;
+  onLockAdmin?: () => void;
 }
 
 const CLIENT_ITEMS: { id: ClientTab; label: string; icon: typeof LayoutDashboard }[] = [
@@ -32,12 +33,12 @@ const CLIENT_ITEMS: { id: ClientTab; label: string; icon: typeof LayoutDashboard
 
 export function Sidebar({
   mode,
-  onModeChange,
   activeTab,
   onTabChange,
   openUnansweredCount,
   connection,
   onOpenSettings,
+  onLockAdmin,
 }: SidebarProps) {
   return (
     <aside className="sidebar">
@@ -49,25 +50,8 @@ export function Sidebar({
         </div>
         <div>
           <div className="brand-name">aichat</div>
-          <div className="brand-tag">Workspace</div>
+          <div className="brand-tag">{mode === "admin" ? "Owner Admin" : "Workspace"}</div>
         </div>
-      </div>
-
-      <div className="mode-switch" role="tablist" aria-label="View mode">
-        <button
-          type="button"
-          className={`mode-btn ${mode === "client" ? "active" : ""}`}
-          onClick={() => onModeChange("client")}
-        >
-          Client
-        </button>
-        <button
-          type="button"
-          className={`mode-btn ${mode === "admin" ? "active" : ""}`}
-          onClick={() => onModeChange("admin")}
-        >
-          Owner Admin
-        </button>
       </div>
 
       {mode === "client" ? (
@@ -123,12 +107,21 @@ export function Sidebar({
             {connection.mode === "live" ? "Live API" : "Demo Mode"}
           </span>
         </div>
-        <button type="button" className="nav-item" onClick={onOpenSettings}>
-          <span className="nav-item-left">
-            <Settings size={16} />
-            <span>API Connection</span>
-          </span>
-        </button>
+        {mode === "admin" && onLockAdmin ? (
+          <button type="button" className="nav-item" onClick={onLockAdmin}>
+            <span className="nav-item-left">
+              <LogOut size={16} strokeWidth={1.5} aria-hidden="true" />
+              <span>Lock &amp; Sign Out</span>
+            </span>
+          </button>
+        ) : (
+          <button type="button" className="nav-item" onClick={onOpenSettings}>
+            <span className="nav-item-left">
+              <Settings size={16} strokeWidth={1.5} aria-hidden="true" />
+              <span>API Connection</span>
+            </span>
+          </button>
+        )}
       </div>
     </aside>
   );

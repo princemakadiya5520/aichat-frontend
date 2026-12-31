@@ -36,6 +36,7 @@ function RouterRoot() {
       "/refund": `Refund Policy — ${BRAND_CONFIG.name}`,
       "/app": `Dashboard — ${BRAND_CONFIG.name}`,
       "/dashboard": `Dashboard — ${BRAND_CONFIG.name}`,
+      "/admin": `Owner Admin — ${BRAND_CONFIG.name}`,
     };
     document.title = titles[path] || `${BRAND_CONFIG.name}`;
   }, [path]);
@@ -49,8 +50,12 @@ function RouterRoot() {
     window.scrollTo({ top: 0, behavior: "smooth" });
   }
 
+  if (path === "/admin" || path.startsWith("/admin/")) {
+    return <App initialMode="admin" onExitToSite={() => navigate("/")} />;
+  }
+
   if (path === "/app" || path.startsWith("/app/") || path === "/dashboard" || path.startsWith("/dashboard/")) {
-    return <App />;
+    return <App initialMode="client" onExitToSite={() => navigate("/")} />;
   }
 
   let page = <LandingPage onNavigate={navigate} />;
