@@ -1,6 +1,6 @@
 {
   "rewrites": [
-    { "source": "/((?!widget\\.js|widget-demo\\.html|assets/).*)", "destination": "/index.html" }
+    { "source": "/((?!widget\\.js|widget-demo\\.html|robots\\.txt|sitemap\\.xml|assets/).*)", "destination": "/index.html" }
   ],
   "headers": [
     {

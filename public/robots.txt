@@ -1,0 +1,10 @@
+User-agent: *
+Allow: /
+Allow: /pricing
+Allow: /privacy
+Allow: /terms
+Allow: /refund
+Disallow: /app
+Disallow: /admin
+
+Sitemap: https://aichat-frontend-navy.vercel.app/sitemap.xml
