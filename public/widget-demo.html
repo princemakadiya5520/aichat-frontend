@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Host Website — Live aichat Widget Test</title>
+    <style>
+      /* Deliberately aggressive host styles to prove Shadow DOM isolation */
+      body { font-family: Georgia, serif; background: #fff7ed; color: #7c2d12; padding: 48px; max-width: 720px; }
+      button { background: red !important; color: yellow !important; border-radius: 0 !important; padding: 8px 14px; border: none; }
+      input, textarea { border: 4px dashed purple !important; background: #fef08a !important; }
+      .card { background: #ffedd5; padding: 16px; border: 1px solid #fdba74; border-radius: 10px; margin-top: 18px; }
+    </style>
+  </head>
+  <body>
+    <h1>Host Website (Aggressive CSS Isolation Test)</h1>
+    <p>The floating chat widget in the bottom-right corner renders inside a <strong>Shadow DOM</strong> root and talks <strong>LIVE</strong> to your FastAPI + PostgreSQL 19 + pgvector + Gemini backend.</p>
+    <button type="button">Host Button (Styled Red)</button>
+    <div class="card">
+      <strong>Try asking these in the widget:</strong>
+      <ul>
+        <li><code>What is your refund policy for annual plans?</code> (tests Approved Q&amp;A Override + citation!)</li>
+        <li><code>What plans does Acme Cloud offer?</code> (tests real pgvector RAG + Gemini!)</li>
+        <li><code>Do you sell helicopters?</code> (tests strict grounding + Lead Capture form + unanswered tracker!)</li>
+      </ul>
+    </div>
+    <script
+      src="./widget.js"
+      data-api-key="sk_live_REPLACE_WITH_YOUR_TENANT_KEY"
+      data-api-url="https://api.aichat.app"
+      data-brand-name="aichat Support"
+      data-brand-color="#4f46e5"
+      data-greeting="Hi! Ask anything about Acme Cloud pricing, plans, or refunds."
+      data-position="bottom-right"
+      async
+    ></script>
+  </body>
+</html>

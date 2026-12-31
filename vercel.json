@@ -1,0 +1,5 @@
+{
+  "rewrites": [
+    { "source": "/((?!widget\\.js|widget-demo\\.html|assets/).*)", "destination": "/index.html" }
+  ]
+}
