@@ -122,7 +122,7 @@ export function TrainingView({
             ))}
           </div>
           <div className="dropzone" onClick={() => fileRef.current?.click()}>
-            <Upload size={22} color="#4f46e5" style={{ marginBottom: 6 }} />
+            <Upload size={22} strokeWidth={1.5} color="#0f766e" style={{ marginBottom: 6 }} />
             <div style={{ fontWeight: 600 }}>Click to upload {uploadKind.toUpperCase()} file</div>
             <div className="kpi-hint">
               {uploadKind === "faq" ? "Supports JSON, CSV (question,answer), or Q:/A: text" : "Up to 15 MB · background indexed"}

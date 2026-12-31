@@ -1,4 +1,4 @@
-import { AlertTriangle, ArrowUpRight, Sparkles } from "lucide-react";
+import { AlertTriangle, ArrowUpRight, Gauge } from "lucide-react";
 import type { QuotaState } from "../types";
 
 interface TokenMeterProps {
@@ -10,7 +10,7 @@ export function TokenMeter({ quota, onUpgrade }: TokenMeterProps) {
   const pct = Math.min(100, Math.max(0, quota.usage_percent));
   const isExhausted = quota.exhausted_100 || pct >= 100;
   const isWarning = !isExhausted && (quota.warned_90 || pct >= 90);
-  const fillColor = isExhausted ? "#dc2626" : isWarning ? "#d97706" : "#4f46e5";
+  const fillColor = isExhausted ? "#dc2626" : isWarning ? "#d97706" : "#0f766e";
 
   return (
     <div className="stack">
@@ -46,7 +46,7 @@ export function TokenMeter({ quota, onUpgrade }: TokenMeterProps) {
         <div className="card-header" style={{ marginBottom: 10 }}>
           <div>
             <h3 className="card-title" style={{ display: "flex", alignItems: "center", gap: 7 }}>
-              <Sparkles size={16} color={fillColor} />
+              <Gauge size={16} strokeWidth={1.5} color={fillColor} />
               Live Monthly Token Meter
             </h3>
             <p className="card-sub">
@@ -55,7 +55,7 @@ export function TokenMeter({ quota, onUpgrade }: TokenMeterProps) {
             </p>
           </div>
           <div style={{ textAlign: "right" }}>
-            <div style={{ fontSize: 20, fontWeight: 700, fontVariantNumeric: "tabular-nums", color: fillColor }}>
+            <div style={{ fontSize: 20, fontWeight: 600, fontVariantNumeric: "tabular-nums", color: fillColor }}>
               {pct.toFixed(1)}%
             </div>
             <div className="kpi-hint">

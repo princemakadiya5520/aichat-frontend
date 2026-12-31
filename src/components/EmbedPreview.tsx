@@ -8,7 +8,7 @@ interface EmbedPreviewProps {
 
 export function EmbedPreview({ apiBaseUrl, tenantApiKey }: EmbedPreviewProps) {
   const [brandName, setBrandName] = useState("Acme Support");
-  const [brandColor, setBrandColor] = useState("#4f46e5");
+  const [brandColor, setBrandColor] = useState("#0f766e");
   const [logoUrl, setLogoUrl] = useState("");
   const [position, setPosition] = useState<"bottom-right" | "bottom-left">("bottom-right");
   const [copied, setCopied] = useState(false);
@@ -117,7 +117,7 @@ export function EmbedPreview({ apiBaseUrl, tenantApiKey }: EmbedPreviewProps) {
               <div style={{ alignSelf: "flex-start", background: "#fff", border: "1px solid #e2e8f0", padding: "8px 10px", borderRadius: 10, fontSize: 12 }}>
                 Annual plans include a full 30-day money-back guarantee.
                 <div style={{ marginTop: 6 }}>
-                  <span className="badge badge-primary" style={{ fontSize: 10 }}>★ Approved Q&amp;A · Refunds</span>
+                  <span className="badge badge-primary" style={{ fontSize: 10 }}>Approved Q&amp;A · Refunds</span>
                 </div>
               </div>
               <div style={{ display: "flex", gap: 6, marginTop: 4 }}>

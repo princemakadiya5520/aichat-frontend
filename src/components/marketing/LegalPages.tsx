@@ -50,7 +50,7 @@ export function PrivacyPolicyPage() {
         <h2>5. Your Rights &amp; Contact</h2>
         <p>
           You may request access, export, correction, or deletion of your workspace data anytime by emailing{" "}
-          <a href={`mailto:${BRAND_CONFIG.supportEmail}`} style={{ color: "#4f46e5", fontWeight: 600 }}>
+          <a href={`mailto:${BRAND_CONFIG.supportEmail}`} style={{ color: "#0f766e", fontWeight: 500 }}>
             {BRAND_CONFIG.supportEmail}
           </a>.
         </p>
@@ -109,7 +109,7 @@ export function TermsOfServicePage() {
         <h2>6. Contact</h2>
         <p>
           Questions regarding these Terms may be sent to{" "}
-          <a href={`mailto:${BRAND_CONFIG.supportEmail}`} style={{ color: "#4f46e5", fontWeight: 600 }}>
+          <a href={`mailto:${BRAND_CONFIG.supportEmail}`} style={{ color: "#0f766e", fontWeight: 500 }}>
             {BRAND_CONFIG.supportEmail}
           </a>.
         </p>
@@ -141,7 +141,7 @@ export function RefundPolicyPage() {
         <h2>2. Easy Subscription Cancellation</h2>
         <p>
           You can cancel your subscription anytime before your next billing date with zero cancellation fees — either through your Dodo Payments receipt/customer portal link or by emailing{" "}
-          <a href={`mailto:${BRAND_CONFIG.supportEmail}`} style={{ color: "#4f46e5", fontWeight: 600 }}>
+          <a href={`mailto:${BRAND_CONFIG.supportEmail}`} style={{ color: "#0f766e", fontWeight: 500 }}>
             {BRAND_CONFIG.supportEmail}
           </a>. After cancellation, your plan remains active until the end of the paid period, and no further charges will occur.
         </p>
@@ -150,7 +150,7 @@ export function RefundPolicyPage() {
         <ol style={{ color: "#334155", fontSize: 14.5, lineHeight: 1.75, paddingLeft: 20 }}>
           <li>
             Email{" "}
-            <a href={`mailto:${BRAND_CONFIG.supportEmail}`} style={{ color: "#4f46e5", fontWeight: 600 }}>
+            <a href={`mailto:${BRAND_CONFIG.supportEmail}`} style={{ color: "#0f766e", fontWeight: 500 }}>
               {BRAND_CONFIG.supportEmail}
             </a>{" "}
             with the subject line <code>Refund Request</code>.

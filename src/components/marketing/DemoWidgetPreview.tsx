@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Send, Sparkles } from "lucide-react";
+import { Send } from "lucide-react";
 import { BRAND_CONFIG } from "../../config/brand";
 
 interface DemoMessage {
@@ -12,22 +12,22 @@ interface DemoMessage {
 const CANNED_REPLIES: { match: string[]; reply: string; citation?: string; showLead?: boolean }[] = [
   {
     match: ["price", "pricing", "cost", "plan", "how much"],
-    reply: "Starter Monthly is $49/month (250k tokens), Quarterly is $129 / 3 months, and Yearly is $449 / year. All plans include 90-day retention and auto-export.",
-    citation: "★ Pricing Page · /pricing",
+    reply: "Starter Monthly is $49/month (250,000 tokens), Quarterly is $129 / 3 months, and Yearly is $449 / year. All plans include 90-day chat retention and auto-export.",
+    citation: "/pricing",
   },
   {
     match: ["refund", "cancel", "money back"],
-    reply: "Unused plans are covered by a 7-day refund window, and you can cancel your subscription anytime with zero friction.",
-    citation: "★ Refund Policy · /refund",
+    reply: "Unused plans (under 10% quota consumed) are eligible for a full refund within 7 days. You can cancel your subscription anytime.",
+    citation: "/refund",
   },
   {
     match: ["data", "privacy", "retention", "delete", "export"],
-    reply: "Every workspace is strictly isolated per tenant. Chat logs follow a 90-day retention policy with opt-in auto-export (S3, Google Drive, Webhook, or signed link) before deletion.",
-    citation: "Privacy Policy · /privacy",
+    reply: "Every workspace is isolated per tenant with PostgreSQL RLS. Chat logs follow a 90-day retention cycle with opt-in auto-export before deletion.",
+    citation: "/privacy",
   },
   {
     match: ["helicopter", "unknown", "custom enterprise", "mars"],
-    reply: "I don't have that exact detail in our verified documentation yet. Leave your email below and our team will follow up right away!",
+    reply: "That is not covered in the verified documentation. Leave your email below and the team will follow up.",
     showLead: true,
   },
 ];
@@ -36,7 +36,7 @@ export function DemoWidgetPreview() {
   const [messages, setMessages] = useState<DemoMessage[]>([
     {
       role: "bot",
-      text: `Hi! I'm ${BRAND_CONFIG.name}'s interactive preview widget. Ask about pricing, refunds, data privacy, or try an unknown question to see lead capture.`,
+      text: `Ask about ${BRAND_CONFIG.name} pricing, refunds, or data retention. Try an unknown question to preview lead capture.`,
     },
   ]);
   const [input, setInput] = useState("");
@@ -49,7 +49,7 @@ export function DemoWidgetPreview() {
     const lower = q.toLowerCase();
     const hit: { reply: string; citation?: string; showLead?: boolean } =
       CANNED_REPLIES.find((c) => c.match.some((m) => lower.includes(m))) || {
-        reply: "I couldn't find that in the demo knowledge base — in production I'll answer strictly from your site and capture the visitor's email automatically.",
+        reply: "Not found in the demo documentation. In production the widget captures the visitor's email automatically.",
         showLead: true,
       };
     setMessages((prev) => [
@@ -61,102 +61,89 @@ export function DemoWidgetPreview() {
   }
 
   return (
-    <div className="demo-widget" aria-label="Interactive chatbot demo preview">
-      <div className="demo-widget-hdr">
-        <div className="row" style={{ gap: 9 }}>
-          <div
-            style={{
-              width: 30,
-              height: 30,
-              borderRadius: 9,
-              background: "rgba(255,255,255,0.22)",
-              display: "flex",
-              alignItems: "center",
-              justifyContent: "center",
-              fontWeight: 700,
-              fontSize: 12,
-            }}
-          >
-            AI
+    <div className="demo-stage">
+      <div className="demo-widget" aria-label="Interactive chatbot preview">
+        <div className="demo-widget-hdr">
+          <div className="row" style={{ gap: 8 }}>
+            <span style={{ fontWeight: 500, fontSize: 13.5 }}>{BRAND_CONFIG.name}</span>
+            <span style={{ fontSize: 12, color: "#a1a1a6" }}>Support preview</span>
           </div>
-          <div>
-            <div style={{ fontWeight: 700, fontSize: 13.5 }}>{BRAND_CONFIG.name}</div>
-            <div style={{ fontSize: 11, opacity: 0.88 }}>Interactive Live Preview</div>
-          </div>
+          <span style={{ display: "inline-flex", alignItems: "center", gap: 6, fontSize: 11.5, color: "#a1a1a6", fontFamily: "var(--mono)" }}>
+            <span className="demo-live-dot" />
+            grounded
+          </span>
         </div>
-        <span className="badge" style={{ background: "rgba(255,255,255,0.2)", color: "#fff", fontSize: 10.5 }}>
-          <Sparkles size={11} /> Online
-        </span>
-      </div>
 
-      <div className="demo-widget-body">
-        {messages.map((m, idx) => (
-          <div key={idx} className={`demo-bubble ${m.role}`}>
-            <div>{m.text}</div>
-            {m.citation && (
-              <div style={{ marginTop: 6 }}>
-                <span className="badge badge-primary" style={{ fontSize: 10.5 }}>{m.citation}</span>
-              </div>
-            )}
-            {m.showLead && (
-              <div style={{ marginTop: 8, paddingTop: 8, borderTop: "1px solid #e2e8f0" }}>
-                {leadSaved ? (
-                  <div style={{ fontSize: 12, color: "#047857", fontWeight: 600 }}>
-                    Thanks! Demo lead captured ({leadEmail}).
-                  </div>
-                ) : (
-                  <form
-                    onSubmit={(e) => {
-                      e.preventDefault();
-                      if (leadEmail.includes("@")) setLeadSaved(true);
-                    }}
-                    style={{ display: "flex", gap: 6 }}
-                  >
-                    <input
-                      className="input"
-                      type="email"
-                      required
-                      placeholder="you@company.com"
-                      value={leadEmail}
-                      onChange={(e) => setLeadEmail(e.target.value)}
-                      style={{ padding: "5px 8px", fontSize: 12 }}
-                    />
-                    <button type="submit" className="btn btn-primary btn-sm" style={{ padding: "5px 9px", fontSize: 11.5 }}>
-                      Send
-                    </button>
-                  </form>
-                )}
-              </div>
-            )}
-          </div>
-        ))}
-      </div>
+        <div className="demo-widget-body">
+          {messages.map((m, idx) => (
+            <div key={idx} className={`demo-bubble ${m.role}`}>
+              <div>{m.text}</div>
+              {m.citation && (
+                <div className="cite-tag">
+                  <span className="cite-dot" />
+                  <span>source: {m.citation}</span>
+                </div>
+              )}
+              {m.showLead && (
+                <div style={{ marginTop: 10, paddingTop: 10, borderTop: "1px solid rgba(23,23,23,0.08)" }}>
+                  {leadSaved ? (
+                    <div style={{ fontSize: 12, color: "#15803d", fontWeight: 500 }}>
+                      Saved in demo lead queue ({leadEmail})
+                    </div>
+                  ) : (
+                    <form
+                      onSubmit={(e) => {
+                        e.preventDefault();
+                        if (leadEmail.includes("@")) setLeadSaved(true);
+                      }}
+                      style={{ display: "flex", gap: 8 }}
+                    >
+                      <input
+                        className="input"
+                        type="email"
+                        required
+                        placeholder="you@company.com"
+                        value={leadEmail}
+                        onChange={(e) => setLeadEmail(e.target.value)}
+                        style={{ padding: "6px 10px", fontSize: 12.5, height: 32 }}
+                      />
+                      <button type="submit" className="btn btn-accent btn-sm">
+                        Send
+                      </button>
+                    </form>
+                  )}
+                </div>
+              )}
+            </div>
+          ))}
+        </div>
 
-      <div className="demo-chips">
-        <button type="button" className="demo-chip" onClick={() => ask("What are your pricing plans?")}>Pricing?</button>
-        <button type="button" className="demo-chip" onClick={() => ask("What is your refund policy?")}>Refunds?</button>
-        <button type="button" className="demo-chip" onClick={() => ask("How do you protect privacy & data?")}>Privacy?</button>
-        <button type="button" className="demo-chip" onClick={() => ask("Do you sell helicopters?")}>Unknown Q</button>
-      </div>
+        <div className="demo-chips">
+          <button type="button" className="demo-chip" onClick={() => ask("What are your pricing plans?")}>Pricing</button>
+          <button type="button" className="demo-chip" onClick={() => ask("What is your refund policy?")}>Refunds</button>
+          <button type="button" className="demo-chip" onClick={() => ask("How do you protect privacy & data?")}>Privacy</button>
+          <button type="button" className="demo-chip" onClick={() => ask("Do you sell helicopters?")}>Unknown question</button>
+        </div>
 
-      <form
-        className="demo-input-bar"
-        onSubmit={(e) => {
-          e.preventDefault();
-          ask(input);
-        }}
-      >
-        <input
-          className="input"
-          placeholder="Try asking a question..."
-          value={input}
-          onChange={(e) => setInput(e.target.value)}
-          style={{ padding: "7px 10px", fontSize: 13 }}
-        />
-        <button type="submit" className="btn btn-primary btn-sm" aria-label="Send message">
-          <Send size={14} />
-        </button>
-      </form>
+        <form
+          className="demo-input-bar"
+          onSubmit={(e) => {
+            e.preventDefault();
+            ask(input);
+          }}
+        >
+          <input
+            className="input"
+            placeholder="Ask a question"
+            value={input}
+            onChange={(e) => setInput(e.target.value)}
+            style={{ padding: "6px 10px", fontSize: 13, height: 36 }}
+          />
+          <button type="submit" className="btn btn-primary" style={{ width: 36, padding: 0 }} aria-label="Send message">
+            <Send size={15} strokeWidth={1.5} />
+          </button>
+        </form>
+      </div>
     </div>
   );
 }
