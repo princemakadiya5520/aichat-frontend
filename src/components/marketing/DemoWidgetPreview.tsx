@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Send } from "lucide-react";
 import { BRAND_CONFIG } from "../../config/brand";
 
@@ -42,22 +42,45 @@ export function DemoWidgetPreview() {
   const [input, setInput] = useState("");
   const [leadEmail, setLeadEmail] = useState("");
   const [leadSaved, setLeadSaved] = useState(false);
+  const [isTyping, setIsTyping] = useState(false);
+  const bodyRef = useRef<HTMLDivElement | null>(null);
+  const timerRef = useRef<number | null>(null);
+
+  useEffect(() => {
+    if (bodyRef.current) {
+      bodyRef.current.scrollTop = bodyRef.current.scrollHeight;
+    }
+  }, [messages, isTyping]);
+
+  useEffect(() => {
+    return () => {
+      if (timerRef.current) window.clearTimeout(timerRef.current);
+    };
+  }, []);
 
   function ask(question: string) {
     const q = question.trim();
-    if (!q) return;
+    if (!q || isTyping) return;
     const lower = q.toLowerCase();
     const hit: { reply: string; citation?: string; showLead?: boolean } =
       CANNED_REPLIES.find((c) => c.match.some((m) => lower.includes(m))) || {
         reply: "Not found in the demo documentation. In production the widget captures the visitor's email automatically.",
         showLead: true,
       };
-    setMessages((prev) => [
-      ...prev,
-      { role: "user", text: q },
-      { role: "bot", text: hit.reply, citation: hit.citation, showLead: hit.showLead },
-    ]);
+    setMessages((prev) => [...prev, { role: "user", text: q }]);
     setInput("");
+    setIsTyping(true);
+    const delay =
+      typeof window !== "undefined" && window.matchMedia?.("(prefers-reduced-motion: reduce)").matches
+        ? 0
+        : 340;
+    timerRef.current = window.setTimeout(() => {
+      setMessages((prev) => [
+        ...prev,
+        { role: "bot", text: hit.reply, citation: hit.citation, showLead: hit.showLead },
+      ]);
+      setIsTyping(false);
+    }, delay);
   }
 
   return (
@@ -65,16 +88,16 @@ export function DemoWidgetPreview() {
       <div className="demo-widget" aria-label="Interactive chatbot preview">
         <div className="demo-widget-hdr">
           <div className="row" style={{ gap: 8 }}>
-            <span style={{ fontWeight: 500, fontSize: 13.5 }}>{BRAND_CONFIG.name}</span>
-            <span style={{ fontSize: 12, color: "#a1a1a6" }}>Support preview</span>
+            <span style={{ fontWeight: 600, fontSize: 13.5 }}>{BRAND_CONFIG.name}</span>
+            <span style={{ fontSize: 12, color: "#94a3b8" }}>Support preview</span>
           </div>
-          <span style={{ display: "inline-flex", alignItems: "center", gap: 6, fontSize: 11.5, color: "#a1a1a6", fontFamily: "var(--mono)" }}>
-            <span className="demo-live-dot" />
+          <span className="demo-status">
+            <span className="demo-live-dot" aria-hidden="true" />
             grounded
           </span>
         </div>
 
-        <div className="demo-widget-body">
+        <div className="demo-widget-body" ref={bodyRef} aria-live="polite">
           {messages.map((m, idx) => (
             <div key={idx} className={`demo-bubble ${m.role}`}>
               <div>{m.text}</div>
@@ -116,6 +139,15 @@ export function DemoWidgetPreview() {
               )}
             </div>
           ))}
+          {isTyping && (
+            <div className="demo-bubble bot" aria-label="Assistant is typing">
+              <div className="demo-typing">
+                <span />
+                <span />
+                <span />
+              </div>
+            </div>
+          )}
         </div>
 
         <div className="demo-chips">

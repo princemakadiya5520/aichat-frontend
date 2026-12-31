@@ -31,30 +31,30 @@ export function OverviewView({
       <TokenMeter quota={quota} onUpgrade={onUpgrade} />
 
       <div className="grid-4">
-        <div className="card" style={{ cursor: "pointer" }} onClick={() => onNavigate("training")}>
+        <button type="button" className="card kpi-card-btn" onClick={() => onNavigate("training")}>
           <div className="kpi-label">Website Sources</div>
           <div className="kpi-value">{sources.length}</div>
           <div className="kpi-hint">
             {sources.filter((s) => s.auto_refresh_enabled).length} auto-refreshing
           </div>
-        </div>
-        <div className="card" style={{ cursor: "pointer" }} onClick={() => onNavigate("qa")}>
+        </button>
+        <button type="button" className="card kpi-card-btn" onClick={() => onNavigate("qa")}>
           <div className="kpi-label">Approved Q&amp;A Overrides</div>
           <div className="kpi-value">{activeOverrides}</div>
           <div className="kpi-hint">Prioritized above crawled pages</div>
-        </div>
-        <div className="card" style={{ cursor: "pointer" }} onClick={() => onNavigate("unanswered")}>
+        </button>
+        <button type="button" className="card kpi-card-btn" onClick={() => onNavigate("unanswered")}>
           <div className="kpi-label">Open Unanswered</div>
           <div className="kpi-value" style={{ color: openUnanswered > 0 ? "#d97706" : undefined }}>
             {openUnanswered}
           </div>
           <div className="kpi-hint">1-click promote to Q&amp;A</div>
-        </div>
-        <div className="card" style={{ cursor: "pointer" }} onClick={() => onNavigate("leads")}>
+        </button>
+        <button type="button" className="card kpi-card-btn" onClick={() => onNavigate("leads")}>
           <div className="kpi-label">Leads Captured</div>
           <div className="kpi-value">{leads.length}</div>
           <div className="kpi-hint">Widget, quota &amp; safe-mode forms</div>
-        </div>
+        </button>
       </div>
 
       <EmbedPreview

@@ -43,18 +43,18 @@ export function PricingPage({ onNavigate }: PricingPageProps) {
               <div key={plan.id} className={`pricing-card ${plan.highlighted ? "featured" : ""}`}>
                 <div>
                   <div className="row" style={{ justifyContent: "space-between", alignItems: "baseline" }}>
-                    <h2 style={{ margin: 0, fontSize: 18, fontWeight: 500 }}>{plan.name}</h2>
+                    <h2 style={{ margin: 0, fontSize: 18, fontWeight: 600, color: "#0f172a" }}>{plan.name}</h2>
                     {plan.badge && <span className="badge badge-primary">{plan.badge}</span>}
                   </div>
                   <div style={{ marginTop: 12, display: "flex", alignItems: "baseline", gap: 6 }}>
                     <span className="pricing-price">{plan.price}</span>
-                    <span style={{ color: "#666666", fontSize: 14 }}>{plan.period}</span>
+                    <span style={{ color: "#64748b", fontSize: 14 }}>{plan.period}</span>
                   </div>
-                  <div style={{ fontSize: 13, color: "#525252", marginTop: 8 }}>
+                  <div style={{ fontSize: 13, color: "#475569", marginTop: 8 }}>
                     {plan.monthlyEquivalent}
                   </div>
                 </div>
-                <p style={{ margin: 0, fontSize: 13.5, color: "#525252" }}>{plan.description}</p>
+                <p style={{ margin: 0, fontSize: 13.5, color: "#475569" }}>{plan.description}</p>
                 <div className="mono" style={{ fontSize: 12, color: "#0f766e" }}>{plan.tokensLabel}</div>
                 <ul className="pricing-list">
                   {plan.features.map((feat) => (
@@ -97,8 +97,8 @@ export function PricingPage({ onNavigate }: PricingPageProps) {
           <div className="stack">
             {FAQS.map((item) => (
               <div key={item.q} className="mkt-faq-card">
-                <h3 style={{ margin: "0 0 8px", fontSize: 15, fontWeight: 500, color: "#171717" }}>{item.q}</h3>
-                <p style={{ margin: 0, color: "#525252", fontSize: 14, lineHeight: 1.6 }}>{item.a}</p>
+                <h3 style={{ margin: "0 0 8px", fontSize: 15, fontWeight: 600, color: "#0f172a" }}>{item.q}</h3>
+                <p style={{ margin: 0, color: "#475569", fontSize: 14, lineHeight: 1.6 }}>{item.a}</p>
               </div>
             ))}
           </div>

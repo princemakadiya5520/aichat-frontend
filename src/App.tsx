@@ -625,8 +625,14 @@ export function App() {
       </main>
 
       {settingsOpen && (
-        <div className="modal-backdrop" onClick={() => setSettingsOpen(false)}>
-          <div className="modal stack" style={{ gap: 12 }} onClick={(e) => e.stopPropagation()}>
+        <div className="modal-backdrop">
+          <button
+            type="button"
+            className="modal-backdrop-btn"
+            aria-label="Close backend connection dialog"
+            onClick={() => setSettingsOpen(false)}
+          />
+          <div className="modal stack" role="dialog" aria-modal="true" aria-label="Backend API Connection" style={{ gap: 12 }}>
             <h3 className="card-title">Backend API Connection</h3>
             <div className="row">
               <button

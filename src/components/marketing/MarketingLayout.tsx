@@ -89,17 +89,17 @@ export function MarketingLayout({ currentPath, onNavigate, children }: Marketing
         <div className="mkt-container">
           <div className="mkt-footer-grid">
             <div>
-              <div className="mkt-brand" style={{ color: "#ededed", marginBottom: 12 }}>
-                <span className="mkt-brand-mark" style={{ background: "#ededed", color: "#141415" }}>
+              <div className="mkt-brand" style={{ color: "#f8fafc", marginBottom: 12 }}>
+                <span className="mkt-brand-mark" style={{ background: "#0f766e", color: "#f8fafc" }}>
                   <BrandGlyph />
                 </span>
                 <span>{BRAND_CONFIG.name}</span>
               </div>
-              <p style={{ margin: 0, fontSize: 13.5, color: "#85858b", maxWidth: 320, lineHeight: 1.6 }}>
+              <p style={{ margin: 0, fontSize: 13.5, color: "#94a3b8", maxWidth: 320, lineHeight: 1.6 }}>
                 {BRAND_CONFIG.tagline}
               </p>
               <p style={{ margin: "12px 0 0", fontSize: 13 }}>
-                <a href={`mailto:${BRAND_CONFIG.supportEmail}`} style={{ color: "#ededed", textDecoration: "none" }}>
+                <a href={`mailto:${BRAND_CONFIG.supportEmail}`} style={{ color: "#5eead4", textDecoration: "none" }}>
                   {BRAND_CONFIG.supportEmail}
                 </a>
               </p>

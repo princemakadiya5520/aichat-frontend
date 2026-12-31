@@ -1,39 +1,44 @@
-/* Unslopped Design System for aichat (Credit: unslop by Damir Sokolovsky @heydamir, CC BY 4.0) */
+/* Professional Trust Design System for aichat (Credits: unslop by @heydamir CC BY 4.0 + ui-ux-pro-max) */
 :root {
-  /* Graphite / Paper Neutral Ramp */
-  --bg: #fafafa;
+  /* Crisp Slate / Paper Neutral Ramp */
+  --bg: #f8fafc;
   --surface: #ffffff;
-  --surface-muted: #f4f4f5;
-  --border: rgba(23, 23, 23, 0.08);
-  --border-strong: rgba(23, 23, 23, 0.16);
-  --text: #171717;
-  --text-muted: #525252;
-  --text-subtle: #666666;
+  --surface-muted: #f1f5f9;
+  --border: #e2e8f0;
+  --border-strong: #cbd5e1;
+  --text: #0f172a;
+  --text-muted: #334155;
+  --text-subtle: #64748b;
 
-  --sidebar-bg: #141415;
-  --sidebar-surface: #232325;
-  --sidebar-border: rgba(237, 237, 237, 0.08);
-  --sidebar-text: #a1a1a6;
+  --sidebar-bg: #0b1220;
+  --sidebar-surface: #172033;
+  --sidebar-border: rgba(226, 232, 240, 0.1);
+  --sidebar-text: #94a3b8;
 
-  /* Single restrained accent: deep reference-desk teal (AA+ contrast on white) */
+  /* Trust Emerald-Teal + Complementary Ocean Slate Blue */
   --primary: #0f766e;
   --primary-hover: #115e59;
+  --primary-bright: #14b8a6;
   --primary-soft: #f0fdfa;
+  --primary-border: #99f6e4;
+  --accent-blue: #0369a1;
+  --accent-blue-soft: #f0f9ff;
   --success: #15803d;
   --success-soft: #f0fdf4;
   --warning: #b45309;
   --warning-soft: #fffbeb;
   --danger: #b91c1c;
   --danger-soft: #fef2f2;
-  --info: #0f766e;
-  --info-soft: #f0fdfa;
+  --info: #0369a1;
+  --info-soft: #f0f9ff;
 
   /* Nested radii */
   --radius-sm: 8px;
   --radius: 12px;
   --radius-lg: 16px;
-  --shadow-sm: 0 1px 2px rgba(23, 23, 23, 0.04);
-  --shadow: 0 8px 24px rgba(23, 23, 23, 0.06);
+  --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
+  --shadow: 0 12px 32px rgba(15, 23, 42, 0.08);
+  --shadow-accent: 0 4px 14px rgba(15, 118, 110, 0.28);
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
 
   --font: "Instrument Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
@@ -416,10 +421,14 @@ html, body, #root {
 .btn-accent {
   background: var(--primary);
   color: #ffffff;
+  box-shadow: var(--shadow-accent);
+  transition: background-color 180ms var(--ease), transform 180ms var(--ease), box-shadow 180ms var(--ease);
 }
 
 .btn-accent:hover:not(:disabled) {
   background: var(--primary-hover);
+  transform: translateY(-1px);
+  box-shadow: 0 6px 18px rgba(15, 118, 110, 0.34);
 }
 
 .btn-secondary {
@@ -666,12 +675,49 @@ tr:hover td {
 .modal-backdrop {
   position: fixed;
   inset: 0;
-  background: rgba(20, 20, 21, 0.45);
+  background: rgba(11, 18, 32, 0.56);
+  backdrop-filter: blur(4px);
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 20px;
-  z-index: 90;
+  z-index: 100;
+  padding: 16px;
+}
+
+.modal-backdrop-btn {
+  position: fixed;
+  inset: 0;
+  border: none;
+  background: transparent;
+  padding: 0;
+  margin: 0;
+  cursor: default;
+  z-index: 0;
+}
+
+.modal-backdrop .modal {
+  position: relative;
+  z-index: 1;
+}
+
+.kpi-card-btn {
+  text-align: left;
+  font-family: inherit;
+  width: 100%;
+  cursor: pointer;
+  transition: border-color 160ms var(--ease), box-shadow 160ms var(--ease), transform 160ms var(--ease);
+}
+
+.kpi-card-btn:hover {
+  border-color: var(--primary-border);
+  box-shadow: var(--shadow-sm);
+  transform: translateY(-1px);
+}
+
+.kpi-card-btn:focus-visible,
+.dropzone:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
 }
 
 .modal {
@@ -686,13 +732,15 @@ tr:hover td {
 
 /* Upload drop zone */
 .dropzone {
+  width: 100%;
+  background: var(--surface);
   border: 1px dashed var(--border-strong);
   border-radius: var(--radius);
   padding: 24px 16px;
   text-align: center;
-  background: var(--bg);
+  font-family: inherit;
   cursor: pointer;
-  transition: border-color 140ms var(--ease), background-color 140ms var(--ease);
+  transition: border-color 160ms var(--ease), background-color 160ms var(--ease);
 }
 
 .dropzone:hover {

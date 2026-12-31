@@ -121,24 +121,24 @@ export function TrainingView({
               </button>
             ))}
           </div>
-          <div className="dropzone" onClick={() => fileRef.current?.click()}>
+          <button type="button" className="dropzone" onClick={() => fileRef.current?.click()}>
             <Upload size={22} strokeWidth={1.5} color="#0f766e" style={{ marginBottom: 6 }} />
             <div style={{ fontWeight: 600 }}>Click to upload {uploadKind.toUpperCase()} file</div>
             <div className="kpi-hint">
               {uploadKind === "faq" ? "Supports JSON, CSV (question,answer), or Q:/A: text" : "Up to 15 MB · background indexed"}
             </div>
-            <input
-              ref={fileRef}
-              type="file"
-              hidden
-              accept={uploadKind === "pdf" ? ".pdf" : uploadKind === "txt" ? ".txt,.md" : ".json,.csv,.txt"}
-              onChange={(e) => {
-                const file = e.target.files?.[0];
-                if (file) onUploadFile(uploadKind, file);
-                e.target.value = "";
-              }}
-            />
-          </div>
+          </button>
+          <input
+            ref={fileRef}
+            type="file"
+            hidden
+            accept={uploadKind === "pdf" ? ".pdf" : uploadKind === "txt" ? ".txt,.md" : ".json,.csv,.txt"}
+            onChange={(e) => {
+              const file = e.target.files?.[0];
+              if (file) onUploadFile(uploadKind, file);
+              e.target.value = "";
+            }}
+          />
         </div>
       </div>
 

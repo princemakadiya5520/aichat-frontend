@@ -101,8 +101,14 @@ export function UnansweredView({ questions, onResolve, onIgnore }: UnansweredVie
       </div>
 
       {resolving && (
-        <div className="modal-backdrop" onClick={() => setResolving(null)}>
-          <form className="modal stack" style={{ gap: 12 }} onClick={(e) => e.stopPropagation()} onSubmit={submitResolve}>
+        <div className="modal-backdrop">
+          <button
+            type="button"
+            className="modal-backdrop-btn"
+            aria-label="Close promote dialog"
+            onClick={() => setResolving(null)}
+          />
+          <form className="modal stack" role="dialog" aria-modal="true" aria-label="Promote to Approved Q&A Override" style={{ gap: 12 }} onSubmit={submitResolve}>
             <h3 className="card-title">Promote to Approved Q&amp;A Override</h3>
             <div style={{ background: "var(--surface-muted)", padding: 10, borderRadius: 8, fontSize: 13 }}>
               <strong>Q:</strong> {resolving.question}
@@ -116,7 +122,6 @@ export function UnansweredView({ questions, onResolve, onIgnore }: UnansweredVie
                 value={answerDraft}
                 onChange={(e) => setAnswerDraft(e.target.value)}
                 required
-                autoFocus
               />
             </div>
             <div className="row" style={{ justifyContent: "flex-end" }}>
