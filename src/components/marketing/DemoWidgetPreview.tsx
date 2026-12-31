@@ -9,6 +9,14 @@ interface DemoMessage {
   showLead?: boolean;
 }
 
+const BOT_THEMES = [
+  { name: "Emerald Teal", hex: "#0f766e" },
+  { name: "Ocean Blue", hex: "#0369a1" },
+  { name: "Midnight Slate", hex: "#1e293b" },
+  { name: "Deep Indigo", hex: "#3730a3" },
+  { name: "Warm Terracotta", hex: "#c2410c" },
+];
+
 const CANNED_REPLIES: { match: string[]; reply: string; citation?: string; showLead?: boolean }[] = [
   {
     match: ["price", "pricing", "cost", "plan", "how much"],
@@ -33,10 +41,11 @@ const CANNED_REPLIES: { match: string[]; reply: string; citation?: string; showL
 ];
 
 export function DemoWidgetPreview() {
+  const [themeHex, setThemeHex] = useState("#0f766e");
   const [messages, setMessages] = useState<DemoMessage[]>([
     {
       role: "bot",
-      text: `Ask about ${BRAND_CONFIG.name} pricing, refunds, or data retention. Try an unknown question to preview lead capture.`,
+      text: `Ask about ${BRAND_CONFIG.name} pricing, refunds, or data retention. Switch theme colors above or try an unknown question.`,
     },
   ]);
   const [input, setInput] = useState("");
@@ -85,11 +94,31 @@ export function DemoWidgetPreview() {
 
   return (
     <div className="demo-stage">
+      <div className="demo-theme-bar">
+        <div className="demo-swatches" role="group" aria-label="Preview chatbot color themes">
+          {BOT_THEMES.map((t) => (
+            <button
+              key={t.hex}
+              type="button"
+              title={t.name}
+              aria-label={`Switch demo bot color to ${t.name}`}
+              className={`demo-swatch ${themeHex === t.hex ? "active" : ""}`}
+              style={{ background: t.hex }}
+              onClick={() => setThemeHex(t.hex)}
+            />
+          ))}
+        </div>
+        <span className="demo-hex-pill">{themeHex}</span>
+      </div>
+
       <div className="demo-widget" aria-label="Interactive chatbot preview">
-        <div className="demo-widget-hdr">
+        <div
+          className="demo-widget-hdr"
+          style={{ background: `linear-gradient(135deg, ${themeHex}, #070d19)` }}
+        >
           <div className="row" style={{ gap: 8 }}>
             <span style={{ fontWeight: 600, fontSize: 13.5 }}>{BRAND_CONFIG.name}</span>
-            <span style={{ fontSize: 12, color: "#94a3b8" }}>Support preview</span>
+            <span style={{ fontSize: 12, color: "#cbd5e1" }}>Live preview</span>
           </div>
           <span className="demo-status">
             <span className="demo-live-dot" aria-hidden="true" />
@@ -99,7 +128,11 @@ export function DemoWidgetPreview() {
 
         <div className="demo-widget-body" ref={bodyRef} aria-live="polite">
           {messages.map((m, idx) => (
-            <div key={idx} className={`demo-bubble ${m.role}`}>
+            <div
+              key={idx}
+              className={`demo-bubble ${m.role}`}
+              style={m.role === "user" ? { background: themeHex } : undefined}
+            >
               <div>{m.text}</div>
               {m.citation && (
                 <div className="cite-tag">
@@ -108,7 +141,7 @@ export function DemoWidgetPreview() {
                 </div>
               )}
               {m.showLead && (
-                <div style={{ marginTop: 10, paddingTop: 10, borderTop: "1px solid rgba(23,23,23,0.08)" }}>
+                <div style={{ marginTop: 10, paddingTop: 10, borderTop: "1px solid rgba(15,23,42,0.08)" }}>
                   {leadSaved ? (
                     <div style={{ fontSize: 12, color: "#15803d", fontWeight: 500 }}>
                       Saved in demo lead queue ({leadEmail})
@@ -130,7 +163,7 @@ export function DemoWidgetPreview() {
                         onChange={(e) => setLeadEmail(e.target.value)}
                         style={{ padding: "6px 10px", fontSize: 12.5, height: 32 }}
                       />
-                      <button type="submit" className="btn btn-accent btn-sm">
+                      <button type="submit" className="btn btn-accent btn-sm" style={{ background: themeHex }}>
                         Send
                       </button>
                     </form>
@@ -142,9 +175,9 @@ export function DemoWidgetPreview() {
           {isTyping && (
             <div className="demo-bubble bot" aria-label="Assistant is typing">
               <div className="demo-typing">
-                <span />
-                <span />
-                <span />
+                <span style={{ background: themeHex }} />
+                <span style={{ background: themeHex }} />
+                <span style={{ background: themeHex }} />
               </div>
             </div>
           )}
@@ -171,8 +204,13 @@ export function DemoWidgetPreview() {
             onChange={(e) => setInput(e.target.value)}
             style={{ padding: "6px 10px", fontSize: 13, height: 36 }}
           />
-          <button type="submit" className="btn btn-primary" style={{ width: 36, padding: 0 }} aria-label="Send message">
-            <Send size={15} strokeWidth={1.5} />
+          <button
+            type="submit"
+            className="btn"
+            style={{ width: 36, padding: 0, background: themeHex, color: "#ffffff" }}
+            aria-label="Send message"
+          >
+            <Send size={15} strokeWidth={1.75} />
           </button>
         </form>
       </div>

@@ -20,6 +20,7 @@ export function EmbedPreview({ apiBaseUrl, tenantApiKey }: EmbedPreviewProps) {
   const [logoUrl, setLogoUrl] = useState("");
   const [position, setPosition] = useState<"bottom-right" | "bottom-left">("bottom-right");
   const [copied, setCopied] = useState(false);
+  const [hexCopied, setHexCopied] = useState(false);
 
   const safeKey = tenantApiKey || "sk_live_your_tenant_key";
   const safeApi = apiBaseUrl || "https://api.yourdomain.com";
@@ -37,6 +38,12 @@ export function EmbedPreview({ apiBaseUrl, tenantApiKey }: EmbedPreviewProps) {
     navigator.clipboard?.writeText(snippet).catch(() => {});
     setCopied(true);
     window.setTimeout(() => setCopied(false), 1800);
+  }
+
+  function handleCopyHex() {
+    navigator.clipboard?.writeText(brandColor).catch(() => {});
+    setHexCopied(true);
+    window.setTimeout(() => setHexCopied(false), 1400);
   }
 
   return (
@@ -99,6 +106,14 @@ export function EmbedPreview({ apiBaseUrl, tenantApiKey }: EmbedPreviewProps) {
               <span style={{ fontSize: 12, color: "#64748b" }}>
                 {COLOR_PRESETS.find((p) => p.hex === brandColor.toLowerCase())?.name || "Custom"}
               </span>
+              <button
+                type="button"
+                className="btn btn-secondary btn-sm mono"
+                onClick={handleCopyHex}
+                style={{ height: 24, padding: "0 8px", fontSize: 11 }}
+              >
+                {hexCopied ? "Copied!" : brandColor}
+              </button>
             </div>
           </div>
 

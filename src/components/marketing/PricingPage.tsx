@@ -48,18 +48,18 @@ export function PricingPage({ onNavigate }: PricingPageProps) {
                   </div>
                   <div style={{ marginTop: 12, display: "flex", alignItems: "baseline", gap: 6 }}>
                     <span className="pricing-price">{plan.price}</span>
-                    <span style={{ color: "#64748b", fontSize: 14 }}>{plan.period}</span>
+                    <span className="pricing-meta" style={{ color: "#64748b", fontSize: 14 }}>{plan.period}</span>
                   </div>
-                  <div style={{ fontSize: 13, color: "#475569", marginTop: 8 }}>
+                  <div className="pricing-meta" style={{ fontSize: 13, color: "#475569", marginTop: 8 }}>
                     {plan.monthlyEquivalent}
                   </div>
                 </div>
-                <p style={{ margin: 0, fontSize: 13.5, color: "#475569" }}>{plan.description}</p>
-                <div className="mono" style={{ fontSize: 12, color: "#0f766e" }}>{plan.tokensLabel}</div>
+                <p className="pricing-meta" style={{ margin: 0, fontSize: 13.5, color: "#475569" }}>{plan.description}</p>
+                <div className="mono pricing-tokens" style={{ fontSize: 12, color: "#0f766e" }}>{plan.tokensLabel}</div>
                 <ul className="pricing-list">
                   {plan.features.map((feat) => (
                     <li key={feat}>
-                      <Check size={15} strokeWidth={1.75} color="#0f766e" style={{ flexShrink: 0, marginTop: 3 }} />
+                      <Check size={15} strokeWidth={1.75} color={plan.highlighted ? "#2dd4bf" : "#0f766e"} style={{ flexShrink: 0, marginTop: 3 }} />
                       <span>{feat}</span>
                     </li>
                   ))}

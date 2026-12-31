@@ -13,45 +13,6 @@ interface LandingPageProps {
   onNavigate: (path: string) => void;
 }
 
-const FEATURES = [
-  {
-    icon: Globe,
-    tone: "teal" as const,
-    title: "Website and document training",
-    text: "Crawl your site up to 50 pages or upload PDF, TXT, and FAQ files. Background workers skip unchanged chunks on re-crawl.",
-  },
-  {
-    icon: BookOpen,
-    tone: "blue" as const,
-    title: "Cited answers and Q&A overrides",
-    text: "Replies draw strictly from your indexed content and approved answers, with clickable source links under every response.",
-  },
-  {
-    icon: UserPlus,
-    tone: "teal" as const,
-    title: "Automatic lead capture fallback",
-    text: "When a question is outside your docs, monthly quota reaches 100%, or an upstream model fails, visitors get a lead form.",
-  },
-  {
-    icon: ShieldCheck,
-    tone: "blue" as const,
-    title: "Per-tenant database isolation",
-    text: "Every row is scoped by tenant_id with PostgreSQL Row-Level Security, HMAC-hashed API keys, domain allowlists, and prompt guards.",
-  },
-  {
-    icon: Database,
-    tone: "teal" as const,
-    title: "90-day retention with safe export",
-    text: "Opt-in auto-export to Google Drive, S3, webhook, or signed link. Warnings go out on Day 83, delivery verifies on Day 89.",
-  },
-  {
-    icon: Code2,
-    tone: "blue" as const,
-    title: "13 KB Shadow DOM widget",
-    text: "One async script tag that matches your brand colors and logo without letting host CSS leak into the chat window.",
-  },
-];
-
 const STEPS = [
   {
     num: "01",
@@ -98,7 +59,7 @@ export function LandingPage({ onNavigate }: LandingPageProps) {
               </button>
               <button
                 type="button"
-                className="btn btn-secondary mkt-hero-btn"
+                className="btn mkt-hero-secondary mkt-hero-btn"
                 onClick={() => onNavigate("/app")}
               >
                 Open dashboard
@@ -118,7 +79,7 @@ export function LandingPage({ onNavigate }: LandingPageProps) {
         </div>
       </section>
 
-      <section className="mkt-section mkt-section-white" style={{ paddingTop: 64, paddingBottom: 64 }}>
+      <section className="mkt-section mkt-section-white" style={{ paddingTop: 68, paddingBottom: 68 }}>
         <div className="mkt-container">
           <div className="mkt-section-hdr" style={{ marginBottom: 32 }}>
             <h2 className="mkt-h2">Go live in three simple steps</h2>
@@ -143,19 +104,116 @@ export function LandingPage({ onNavigate }: LandingPageProps) {
           <div className="mkt-section-hdr">
             <h2 className="mkt-h2">Accurate support without losing inquiries</h2>
             <p className="mkt-sub">
-              Built for small SaaS and ecommerce teams that want predictable bills and verified answers.
+              Built for SaaS and ecommerce teams that want predictable bills, verified citations, and zero missed leads.
             </p>
           </div>
-          <div className="mkt-features">
-            {FEATURES.map(({ icon: Icon, tone, title, text }) => (
-              <div key={title} className="mkt-feature-card">
-                <div className={`mkt-icon-box ${tone === "blue" ? "blue" : ""}`}>
-                  <Icon size={18} strokeWidth={1.75} aria-hidden="true" />
+
+          <div className="bento-grid">
+            <div className="bento-card bento-card-dark bento-span-7">
+              <div>
+                <div className="mkt-icon-box">
+                  <BookOpen size={19} strokeWidth={1.75} aria-hidden="true" />
                 </div>
-                <h3 style={{ margin: "0 0 8px", fontSize: 15.5, fontWeight: 600, color: "#0f172a" }}>{title}</h3>
-                <p style={{ margin: 0, color: "#475569", fontSize: 13.5, lineHeight: 1.6 }}>{text}</p>
+                <h3 style={{ margin: "0 0 8px", fontSize: 19, fontWeight: 600, color: "#f8fafc" }}>
+                  Cited answers and Approved Q&amp;A overrides
+                </h3>
+                <p style={{ margin: 0, color: "#cbd5e1", fontSize: 14, lineHeight: 1.62, maxWidth: 480 }}>
+                  Replies draw strictly from your indexed pages and pinned answers, attaching clickable source badges directly underneath every response so customers trust every reply.
+                </p>
               </div>
-            ))}
+              <div className="bento-pill-row">
+                <span className="bento-pill">source: /pricing</span>
+                <span className="bento-pill">source: /refund</span>
+                <span className="bento-pill">source: /privacy</span>
+                <span className="bento-pill">anti-hallucination</span>
+              </div>
+            </div>
+
+            <div className="bento-card bento-span-5">
+              <div>
+                <div className="mkt-icon-box blue">
+                  <Code2 size={19} strokeWidth={1.75} aria-hidden="true" />
+                </div>
+                <h3 style={{ margin: "0 0 8px", fontSize: 17, fontWeight: 600, color: "#0f172a" }}>
+                  13 KB Shadow DOM widget
+                </h3>
+                <p style={{ margin: 0, color: "#475569", fontSize: 13.5, lineHeight: 1.6 }}>
+                  One async script tag that matches your exact brand color hex and logo without letting host CSS leak into the chat window.
+                </p>
+              </div>
+              <div className="bento-pill-row">
+                <span className="bento-pill">13.03 KB raw</span>
+                <span className="bento-pill">5.00 KB gzip</span>
+              </div>
+            </div>
+
+            <div className="bento-card bento-card-tint bento-span-5">
+              <div>
+                <div className="mkt-icon-box">
+                  <Database size={19} strokeWidth={1.75} aria-hidden="true" />
+                </div>
+                <h3 style={{ margin: "0 0 8px", fontSize: 17, fontWeight: 600, color: "#0f172a" }}>
+                  90-day retention with safe export
+                </h3>
+                <p style={{ margin: 0, color: "#334155", fontSize: 13.5, lineHeight: 1.6 }}>
+                  Opt-in auto-export to Google Drive, S3, webhook, or signed link with fail-safe verification before deletion.
+                </p>
+              </div>
+              <div className="bento-timeline">
+                <div className="bento-day"><strong>Day 83</strong>Warning</div>
+                <div className="bento-day"><strong>Day 89</strong>Verify</div>
+                <div className="bento-day"><strong>Day 90</strong>Clean</div>
+              </div>
+            </div>
+
+            <div className="bento-card bento-span-7">
+              <div>
+                <div className="mkt-icon-box blue">
+                  <Globe size={19} strokeWidth={1.75} aria-hidden="true" />
+                </div>
+                <h3 style={{ margin: "0 0 8px", fontSize: 18, fontWeight: 600, color: "#0f172a" }}>
+                  Website and document training
+                </h3>
+                <p style={{ margin: 0, color: "#475569", fontSize: 14, lineHeight: 1.62, maxWidth: 480 }}>
+                  Crawl your site up to 50 pages or upload PDF, TXT, and FAQ files. Background workers deduplicate unchanged chunks using SHA-256 on every re-crawl.
+                </p>
+              </div>
+              <div className="bento-pill-row">
+                <span className="bento-pill">URL crawl</span>
+                <span className="bento-pill">PDF</span>
+                <span className="bento-pill">TXT / MD</span>
+                <span className="bento-pill">FAQ JSON / CSV</span>
+                <span className="bento-pill">pgvector 768-dim</span>
+              </div>
+            </div>
+
+            <div className="bento-card bento-span-6">
+              <div>
+                <div className="mkt-icon-box">
+                  <UserPlus size={19} strokeWidth={1.75} aria-hidden="true" />
+                </div>
+                <h3 style={{ margin: "0 0 8px", fontSize: 17, fontWeight: 600, color: "#0f172a" }}>
+                  Automatic lead capture fallback
+                </h3>
+                <p style={{ margin: 0, color: "#475569", fontSize: 13.5, lineHeight: 1.6 }}>
+                  When a question is outside your docs, monthly quota reaches 100%, or an upstream model fails, visitors automatically see a clean lead form.
+                </p>
+              </div>
+            </div>
+
+            <div className="bento-card bento-span-6">
+              <div>
+                <div className="mkt-icon-box blue">
+                  <ShieldCheck size={19} strokeWidth={1.75} aria-hidden="true" />
+                </div>
+                <h3 style={{ margin: "0 0 8px", fontSize: 17, fontWeight: 600, color: "#0f172a" }}>
+                  Per-tenant database isolation
+                </h3>
+                <p style={{ margin: 0, color: "#475569", fontSize: 13.5, lineHeight: 1.6 }}>
+                  Every row is scoped by tenant_id with PostgreSQL Row-Level Security, HMAC-hashed API keys, origin allowlists, and prompt guards.
+                </p>
+              </div>
+            </div>
           </div>
         </div>
       </section>
@@ -178,14 +236,14 @@ export function LandingPage({ onNavigate }: LandingPageProps) {
                   </div>
                   <div style={{ marginTop: 12, display: "flex", alignItems: "baseline", gap: 6 }}>
                     <span className="pricing-price">{plan.price}</span>
-                    <span style={{ color: "#64748b", fontSize: 13.5 }}>{plan.period}</span>
+                    <span className="pricing-meta" style={{ color: "#64748b", fontSize: 13.5 }}>{plan.period}</span>
                   </div>
-                  <div style={{ fontSize: 12.5, color: "#475569", marginTop: 8 }}>
+                  <div className="pricing-meta" style={{ fontSize: 12.5, color: "#475569", marginTop: 8 }}>
                     {plan.monthlyEquivalent}
                   </div>
                 </div>
-                <p style={{ margin: 0, fontSize: 13.5, color: "#475569" }}>{plan.description}</p>
-                <div className="mono" style={{ fontSize: 12, color: "#0f766e" }}>{plan.tokensLabel}</div>
+                <p className="pricing-meta" style={{ margin: 0, fontSize: 13.5, color: "#475569" }}>{plan.description}</p>
+                <div className="mono pricing-tokens" style={{ fontSize: 12, color: "#0f766e" }}>{plan.tokensLabel}</div>
                 <button
                   type="button"
                   className={`btn ${plan.highlighted ? "btn-accent" : "btn-secondary"}`}
