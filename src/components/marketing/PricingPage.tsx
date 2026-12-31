@@ -103,6 +103,37 @@ export function PricingPage({ onNavigate }: PricingPageProps) {
               {BRAND_CONFIG.refundWindowDays}-day refund policy
             </button>
           </p>
+
+          <div
+            style={{
+              marginTop: 32,
+              background: "#ffffff",
+              border: "1px solid rgba(79, 70, 229, 0.22)",
+              borderRadius: 18,
+              padding: "24px 28px",
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "space-between",
+              gap: 16,
+              flexWrap: "wrap",
+              boxShadow: "0 10px 30px -15px rgba(79, 70, 229, 0.14)",
+            }}
+          >
+            <div>
+              <h3 style={{ margin: "0 0 4px", fontSize: 16, fontWeight: 600, color: "#0f172a" }}>
+                Free 10-minute done-for-you setup
+              </h3>
+              <p style={{ margin: 0, fontSize: 13.5, color: "#475569" }}>
+                Send your website URL and we will train, match your brand colors, and configure your 14-day free trial for you.
+              </p>
+            </div>
+            <a
+              className="btn btn-primary"
+              href={`mailto:${BRAND_CONFIG.supportEmail}?subject=Free%2014-Day%20Trial%20Setup%20-%20${encodeURIComponent(BRAND_CONFIG.name)}&body=Hi%20aichat%20team%2C%0A%0APlease%20set%20up%20my%2014-day%20free%20trial.%0AMy%20website%20URL%3A%20%0APreferred%20plan%20(Starter%20%2F%20Quarterly%20%2F%20Yearly)%3A%20`}
+            >
+              Request Free Setup
+            </a>
+          </div>
         </div>
       </section>
 
