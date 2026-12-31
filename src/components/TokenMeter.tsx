@@ -10,7 +10,12 @@ export function TokenMeter({ quota, onUpgrade }: TokenMeterProps) {
   const pct = Math.min(100, Math.max(0, quota.usage_percent));
   const isExhausted = quota.exhausted_100 || pct >= 100;
   const isWarning = !isExhausted && (quota.warned_90 || pct >= 90);
-  const fillColor = isExhausted ? "#dc2626" : isWarning ? "#d97706" : "#0f766e";
+  const fillColor = isExhausted ? "#dc2626" : isWarning ? "#b45309" : "#0f766e";
+  const fillGradient = isExhausted
+    ? "linear-gradient(90deg, #dc2626, #f87171)"
+    : isWarning
+    ? "linear-gradient(90deg, #d97706, #fbbf24)"
+    : "linear-gradient(90deg, #0f766e, #14b8a6)";
 
   return (
     <div className="stack">
@@ -42,11 +47,24 @@ export function TokenMeter({ quota, onUpgrade }: TokenMeterProps) {
         </div>
       )}
 
-      <div className="card">
-        <div className="card-header" style={{ marginBottom: 10 }}>
+      <div className="card" style={{ borderTop: `3px solid ${fillColor}` }}>
+        <div className="card-header" style={{ marginBottom: 12 }}>
           <div>
-            <h3 className="card-title" style={{ display: "flex", alignItems: "center", gap: 7 }}>
-              <Gauge size={16} strokeWidth={1.5} color={fillColor} />
+            <h3 className="card-title" style={{ display: "flex", alignItems: "center", gap: 8, fontWeight: 600 }}>
+              <span
+                style={{
+                  width: 28,
+                  height: 28,
+                  borderRadius: 8,
+                  background: isExhausted ? "#fef2f2" : isWarning ? "#fffbeb" : "#f0fdfa",
+                  border: `1px solid ${isExhausted ? "#fecaca" : isWarning ? "#fde68a" : "#99f6e4"}`,
+                  display: "inline-flex",
+                  alignItems: "center",
+                  justifyContent: "center",
+                }}
+              >
+                <Gauge size={15} strokeWidth={1.75} color={fillColor} />
+              </span>
               Live Monthly Token Meter
             </h3>
             <p className="card-sub">
@@ -55,7 +73,7 @@ export function TokenMeter({ quota, onUpgrade }: TokenMeterProps) {
             </p>
           </div>
           <div style={{ textAlign: "right" }}>
-            <div style={{ fontSize: 20, fontWeight: 600, fontVariantNumeric: "tabular-nums", color: fillColor }}>
+            <div style={{ fontSize: 24, fontWeight: 600, fontVariantNumeric: "tabular-nums", color: fillColor, lineHeight: 1.1 }}>
               {pct.toFixed(1)}%
             </div>
             <div className="kpi-hint">
@@ -65,7 +83,7 @@ export function TokenMeter({ quota, onUpgrade }: TokenMeterProps) {
         </div>
 
         <div className="meter-track" role="progressbar" aria-valuenow={pct} aria-valuemin={0} aria-valuemax={100}>
-          <div className="meter-fill" style={{ width: `${pct}%`, background: fillColor }} />
+          <div className="meter-fill" style={{ width: `${pct}%`, background: fillGradient }} />
         </div>
 
         <div

@@ -1,3 +1,4 @@
+import { BookOpen, Globe, HelpCircle, Users } from "lucide-react";
 import type { ClientTab, ConnectionConfig, CrawlSource, LeadRecord, QAOverride, QuotaState, UnansweredQuestion } from "../../types";
 import { EmbedPreview } from "../EmbedPreview";
 import { TokenMeter } from "../TokenMeter";
@@ -32,26 +33,49 @@ export function OverviewView({
 
       <div className="grid-4">
         <button type="button" className="card kpi-card-btn" onClick={() => onNavigate("training")}>
-          <div className="kpi-label">Website Sources</div>
+          <div className="kpi-card-head">
+            <span className="kpi-label">Website Sources</span>
+            <span className="kpi-icon-tile teal">
+              <Globe size={16} strokeWidth={1.75} aria-hidden="true" />
+            </span>
+          </div>
           <div className="kpi-value">{sources.length}</div>
           <div className="kpi-hint">
             {sources.filter((s) => s.auto_refresh_enabled).length} auto-refreshing
           </div>
         </button>
+
         <button type="button" className="card kpi-card-btn" onClick={() => onNavigate("qa")}>
-          <div className="kpi-label">Approved Q&amp;A Overrides</div>
+          <div className="kpi-card-head">
+            <span className="kpi-label">Approved Q&amp;A Overrides</span>
+            <span className="kpi-icon-tile blue">
+              <BookOpen size={16} strokeWidth={1.75} aria-hidden="true" />
+            </span>
+          </div>
           <div className="kpi-value">{activeOverrides}</div>
           <div className="kpi-hint">Prioritized above crawled pages</div>
         </button>
+
         <button type="button" className="card kpi-card-btn" onClick={() => onNavigate("unanswered")}>
-          <div className="kpi-label">Open Unanswered</div>
-          <div className="kpi-value" style={{ color: openUnanswered > 0 ? "#d97706" : undefined }}>
+          <div className="kpi-card-head">
+            <span className="kpi-label">Open Unanswered</span>
+            <span className="kpi-icon-tile amber">
+              <HelpCircle size={16} strokeWidth={1.75} aria-hidden="true" />
+            </span>
+          </div>
+          <div className="kpi-value" style={{ color: openUnanswered > 0 ? "#b45309" : undefined }}>
             {openUnanswered}
           </div>
           <div className="kpi-hint">1-click promote to Q&amp;A</div>
         </button>
+
         <button type="button" className="card kpi-card-btn" onClick={() => onNavigate("leads")}>
-          <div className="kpi-label">Leads Captured</div>
+          <div className="kpi-card-head">
+            <span className="kpi-label">Leads Captured</span>
+            <span className="kpi-icon-tile green">
+              <Users size={16} strokeWidth={1.75} aria-hidden="true" />
+            </span>
+          </div>
           <div className="kpi-value">{leads.length}</div>
           <div className="kpi-hint">Widget, quota &amp; safe-mode forms</div>
         </button>
